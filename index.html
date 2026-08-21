@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskTracker Pro</title>
+    <!-- CSS Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- CSS Flowbite -->
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
+</head>
+
+<body>
+
+    <!-- La Navbar -->
+    <nav class="fixed top-0 z-50 w-full bg-neutral-primary-soft border-b border-default">
+        <div class="px-3 py-3 lg:px-5 lg:pl-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center justify-start rtl:justify-end">
+                    <button type="button"
+                        class="sm:hidden text-heading bg-transparent box-border border border-transparent hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded-base text-sm p-2 focus:outline-none">
+                        <span class="sr-only">Open sidebar</span>
+                        <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
+                            height="24" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-width="2"
+                                d="M5 7h14M5 12h14M5 17h10" />
+                        </svg>
+                    </button>
+                    <a href="#" class="flex ms-2 md:me-24">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="blue" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-layout-dashboard-icon lucide-layout-dashboard">
+                            <rect width="7" height="9" x="3" y="3" rx="1" />
+                            <rect width="7" height="5" x="14" y="3" rx="1" />
+                            <rect width="7" height="9" x="14" y="12" rx="1" />*
+                             <rect width="7" height="5" x="3" y="16" rx="1" />
+                        </svg>
+                        <span class="self-center text-lg font-semibold whitespace-nowrap dark:text-white">TaskTracker
+                            Pro</span>
+                    </a>
+                </div>
+                <div class="flex items-center">
+                    <div class="flex items-center ms-3">
+                        <div>
+                            <button type="button"
+                                class="flex text-sm bg-gray-800 rounded-full focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600"
+                                aria-expanded="false">
+                                <span class="sr-only">Open user menu</span>
+                                <img class="w-8 h-8 rounded-full" src="images.jpg" alt="user photo">
+                            </button>
+                        </div>
+                        <div class="z-50 hidden bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-44"
+                            id="dropdown-user">
+                            <div class="px-4 py-3 border-b border-default-medium" role="none">
+                                <p class="text-sm font-medium text-heading" role="none">
+                                    TaskTracker Pro
+                                </p>
+                                <p class="text-sm text-body truncate" role="none">
+                                    neil.sims@flowbite.com
+                                </p>
+                            </div>
+                            <ul class="p-2 text-sm text-body font-medium" role="none">
+                                <li>
+                                    <a href="#"
+                                        class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"
+                                        role="menuitem">Tableau de bord</a>
+                                </li>
+                                <li>
+                                    <a href="#"
+                                        class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"
+                                        role="menuitem">Mes tâches</a>
+                                </li>
+                                <li>
+                                    <a href="#"
+                                        class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"
+                                        role="menuitem">Statistique</a>
+                                </li>
+                                <li>
+                                    <a href="#"
+                                        class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"
+                                        role="menuitem">Utilisateur</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <aside id="top-bar-sidebar"
+        class="fixed top-0 left-0 py-12 z-40 w-64 h-full transition-transform -translate-x-full sm:translate-x-0"
+        aria-label="Sidebar">
+        <div class="h-full px-3 py-4 overflow-y-auto bg-neutral-primary-soft border-e border-default">
+            <ul class="space-y-2 font-medium">
+                <li>
+                    <a href="#"
+                        class="flex items-center px-2 py-1.5 text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group">
+                        <svg class="w-5 h-5 transition duration-75 group-hover:text-fg-brand" aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10 6.025A7.5 7.5 0 1 0 17.975 14H10V6.025Z" />
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13.5 3c-.169 0-.334.014-.5.025V11h7.975c.011-.166.025-.331.025-.5A7.5 7.5 0 0 0 13.5 3Z" />
+                        </svg>
+                        <span class="ms-3 hover:bg-indigo-700/40 active:scale-95">Tableau de bord</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#"
+                        class="flex items-center px-2 py-1.5 text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group">
+                        <svg class="shrink-0 w-5 h-5 transition duration-75 group-hover:text-fg-brand"
+                            aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
+                            viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 5v14M9 5v14M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" />
+                        </svg>
+                        <span class="flex-1 ms-3 whitespace-nowrap hover:bg-indigo-700/40 active:scale-95">Les
+                            tâches</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#"
+                        class="flex items-center px-2 py-1.5 text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group">
+                        <svg class="shrink-0 w-5 h-5 transition duration-75 group-hover:text-fg-brand"
+                            aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
+                            viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 13h3.439a.991.991 0 0 1 .908.6 3.978 3.978 0 0 0 7.306 0 .99.99 0 0 1 .908-.6H20M4 13v6a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-6M4 13l2-9h12l2 9M9 7h6m-7 3h8" />
+                        </svg>
+                        <span
+                            class="flex-1 ms-3 whitespace-nowrap hover:bg-indigo-700/40 active:scale-95">Statistique</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#"
+                        class="flex items-center px-2 py-1.5 text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group">
+                        <svg class="shrink-0 w-5 h-5 transition duration-75 group-hover:text-fg-brand"
+                            aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
+                            viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-width="2"
+                                d="M16 19h4a1 1 0 0 0 1-1v-1a3 3 0 0 0-3-3h-2m-2.236-4a3 3 0 1 0 0-4M3 18v-1a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Zm8-10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                        </svg>
+                        <span
+                            class="flex-1 ms-3 whitespace-nowrap hover:bg-indigo-700/40 active:scale-95">Utilisateur</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </aside>
+
+    <button type="button"
+        class="text-heading bg-transparent box-border border border-transparent hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded-base ms-3 mt-3 text-sm p-2 focus:outline-none inline-flex sm:hidden">
+        <span class="sr-only">Open sidebar</span>
+        <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
+            viewBox="0 0 24 24">
+            <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h10" />
+        </svg>
+    </button>
+
+    <main class="flex-1 overflow-y-auto p-4 md:p-8 space-y-8">
+        <div class="p-4 sm:ml-64">
+            <div class="p-4 border-1 border-default border-dashed rounded-base">
+                <div class="flex flex-1 relative overflow-hidden">
+
+                    <div id="sidebar-overlay"
+                        class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden md:hidden transition-opacity duration-300 opacity-0"
+                        aria-hidden="true"></div>
+
+                    <main class="flex-1 overflow-y-auto p-4 md:p-8 space-y-8">
+
+                        <section aria-labelledby="form-title"
+                            class="bg-white p-5 md:p-6 rounded-2xl border border-slate-200/80 shadow-lg transition-all hover:shadow-md">
+                            <h2 id="form-title" class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="blue" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-plus-icon lucide-plus">
+                                    <path d="M5 12h14" />
+                                    <path d="M12 5v14" />
+                                </svg> Ajouter une nouvelle tâche
+                            </h2>
+
+                            <form id="add-task-form" class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                                <div class="md:col-span-5">
+                                    <label for="task-title"
+                                        class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">
+                                        Titre de la tâche
+                                    </label>
+                                    <input type="text" id="task-title" required
+                                        placeholder="Ex: Rédiger le rapport financier..."
+                                        class="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all">
+                                </div>
+
+                                <div class="md:col-span-3">
+                                    <label for="task-priority"
+                                        class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">
+                                        Priorité
+                                    </label>
+                                    <select id="task-priority"
+                                        class="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all">
+                                        <option value="Basse">Basse</option>
+                                        <option value="Moyenne" selected>Moyenne</option>
+                                        <option value="Haute">Haute</option>
+                                    </select>
+                                </div>
+
+                                <div class="md:col-span-2">
+                                    <label for="task-date"
+                                        class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">
+                                        Échéance
+                                    </label>
+                                    <input type="date" id="task-date"
+                                        class="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all">
+                                </div>
+
+                                <div class="md:col-span-2 flex items-end">
+                                    <button type="submit"
+                                        class="w-full h-[38px] bg-blue-600 hover:bg-indigo-700 active:scale-95 text-white font-medium text-sm rounded-xl transition-all duration-150 shadow-sm hover:shadow-indigo-200 flex items-center justify-center gap-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                            viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-plus-icon lucide-plus">
+                                            <path d="M5 12h14" />
+                                            <path d="M12 5v14" />
+                                        </svg> Créer
+                                    </button>
+                                </div>
+                            </form>
+                        </section>
+
+                        <section aria-labelledby="tasks-list-title" class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <h2 id="tasks-list-title"
+                                    class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none" stroke="blue" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        class="lucide lucide-sliders-horizontal-icon lucide-sliders-horizontal">
+                                        <path d="M10 5H3" />
+                                        <path d="M12 19H3" />
+                                        <path d="M14 3v4" />
+                                        <path d="M16 17v4" />
+                                        <path d="M21 12h-9" />
+                                        <path d="M21 19h-5" />
+                                        <path d="M21 5h-7" />
+                                        <path d="M8 10v4" />
+                                        <path d="M8 12H3" />
+                                    </svg> Tâches en cours
+                                </h2>
+                                <span id="task-count"
+                                    class="text-xs font-semibold bg-indigo-100 text-indigo-700 px-2.5 py-1 rounded-full">0
+                                    tâche</span>
+                            </div>
+
+                            <div id="tasks-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            </div>
+                        </section>
+
+                        <!-- Filtres et Recherche -->
+                        <section
+                            class="flex flex-col md:flex-row gap-4 items-center justify-between bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                            <div class="relative w-full md:w-80">
+                                <label for="search-input" class="sr-only">Rechercher une tâche</label>
+                                <div
+                                    class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                    </svg>
+                                </div>
+                                <input type="text" id="search-input" placeholder="Rechercher une tâche..."
+                                    class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all text-sm">
+                            </div>
+
+                            <!-- Statut -->
+                            <div class="flex w-full md:w-auto bg-slate-100 p-1 rounded-xl gap-1">
+                                <button id="filter-all"
+                                    class="filter-btn flex-1 md:flex-none px-4 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-slate-800 shadow-sm">Toutes</button>
+                                <button id="filter-pending"
+                                    class="filter-btn flex-1 md:flex-none px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">En
+                                    cours</button>
+                                <button id="filter-completed"
+                                    class="filter-btn flex-1 md:flex-none px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">Terminées</button>
+                            </div>
+                        </section>
+
+                        <!-- Liste taches -->
+                        <section>
+                            <div id="empty-state"
+                                class="hidden text-center py-12 bg-white rounded-2xl border border-dashed border-slate-300">
+                                <svg class="w-12 h-12 mx-auto text-slate-300 mb-3" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                                </svg>
+                                <p class="text-slate-500 font-medium">Aucune tâche trouvée</p>
+                                <p class="text-xs text-slate-400 mt-1">Ajoutez une tâche ou modifiez vos filtres de
+                                    recherche.</p>
+                            </div>
+                        </section>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-3 px-6 text-center text-xs text-slate-500">
+        <p>&copy; 2026 TaskTracker Pro. Tous droits réservés.</p>
+    </footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    let form = document.getElementById('add-task-form');
+    let titleInput = document.getElementById('task-title');
+    let priorityInput = document.getElementById('task-priority');
+let dateInput = document.getElementById('task-date');
+    let container = document.getElementById('tasks-container');
+    let taskCountEl = document.getElementById('task-count');
+    let emptyState = document.getElementById('empty-state');
+    let searchInput = document.getElementById('search-input');
+    
+  
+
+    });
+
+
+</script>
+<!-- lien js -->
+<script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+
+</body>
+
+</html>
